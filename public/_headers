@@ -1,0 +1,15 @@
+# Cabeçalhos do Cloudflare Pages.
+
+# Enquanto o site estiver só no endereço de teste (*.pages.dev), o Google não indexa.
+# Quando o domínio estudoscomparados.unb.br for apontado, esta regra deixa de valer sozinha.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Arquivos com impressão digital no nome nunca mudam: cache longo deixa o site leve em 3G.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

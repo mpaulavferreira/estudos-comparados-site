@@ -1,0 +1,24 @@
+# Republica o site no Cloudflare Pages para buscar os totais novos da planilha.
+# Roda sozinho todo dia às 6h (Brasília) e também pelo botão "Run workflow" na aba Actions
+# (é o "atualizar agora" combinado na proposta).
+# Precisa do segredo CLOUDFLARE_DEPLOY_HOOK (o link do "deploy hook" criado no Cloudflare Pages).
+name: Atualizar site
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pedir nova publicação ao Cloudflare
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::Segredo CLOUDFLARE_DEPLOY_HOOK ainda não configurado. Veja docs/publicar.md, passo 3."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Pedido enviado. O site atualiza em 1 ou 2 minutos."
