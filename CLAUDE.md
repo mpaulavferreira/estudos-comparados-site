@@ -34,7 +34,7 @@ Na parte criativa, a proposta é ponto de partida, não limite. Ouse em estrutur
 - Rotas em `src/pages/[...lang]/`: português sem prefixo; `/es`, `/en`, `/fr`.
 
 ## Identidade
-Base na logo (azul-marinho #1c3c84, azul do globo #acdcea, setas coloridas). Tokens em `src/styles/global.css`. Fontes: Fraunces (títulos) e Atkinson Hyperlegible (texto, feita para leitura fácil). A identidade está "aberta para criatividade": pode evoluir, mantendo a logo reconhecível.
+"Noite sobre o globo" (dez/2026): fundo escuro #07131a, texto claro #eaf2f0, verde-água #3cc4a2 (links e países da rede), dourado #f2b544 (rotas, números, foco). Continentes em pontos, rotas douradas saindo de Brasília; cada país usa um tom da própria bandeira (`cor` e `fundo` em `src/data/paises.ts`). Tokens em `src/styles/global.css`. Fontes: Bricolage Grotesque (títulos), Inter (texto) e IBM Plex Mono (rótulos e números). Botão "Menos movimento" no topo e no rodapé. A identidade está "aberta para criatividade": pode evoluir.
 
 ## Antes de entregar qualquer mudança
 - `npm run build` passa sem erro do guardião.

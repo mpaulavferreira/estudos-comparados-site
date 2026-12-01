@@ -17,8 +17,8 @@ const menu = [
 // Itens do "Para onde vamos?": países + seções. Qualquer destino a 1 clique + 1 tecla.
 const destinos = [
   ...PAISES.map((p) => ({ nome: p.nome[lang], url: rota(lang, `/paises/${p.slug}`), cor: p.cor, tipo: t(lang, 'nav.paises') })),
-  ...menu.map(([k, u]) => ({ nome: t(lang, k), url: rota(lang, u), cor: 'var(--tinta)', tipo: '' })),
-  { nome: t(lang, 'nav.contato'), url: rota(lang, '/contato'), cor: 'var(--tinta)', tipo: '' },
+  ...menu.map(([k, u]) => ({ nome: t(lang, k), url: rota(lang, u), cor: 'var(--suave)', tipo: '' })),
+  { nome: t(lang, 'nav.contato'), url: rota(lang, '/contato'), cor: 'var(--suave)', tipo: '' },
 ];
 ---
 <!doctype html>
@@ -32,15 +32,31 @@ const destinos = [
     {IDIOMAS.map((l) => <link rel="alternate" hreflang={l} href={new URL(rota(l, caminho), Astro.site)} />)}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..800,100,1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#07131a" />
+    <script is:inline>
+      // Preferências de acessibilidade aplicadas antes de pintar a página (sem "piscar").
+      (function () {
+        function aplicar(raiz) {
+          try {
+            if (localStorage.getItem('ec-contraste') === 'alto') raiz.dataset.contraste = 'alto';
+            if (localStorage.getItem('ec-calmo') === '1') raiz.classList.add('calmo');
+            var f = localStorage.getItem('ec-fonte'); if (f) raiz.style.setProperty('--escala-fonte', f);
+          } catch (e) {}
+        }
+        aplicar(document.documentElement);
+        document.addEventListener('astro:before-swap', function (e) { aplicar(e.newDocument.documentElement); });
+      })();
+    </script>
     <ClientRouter />
   </head>
   <body>
     <a class="pular" href="#conteudo">{t(lang, 'pular')}</a>
     <header class="topo">
       <div class="envelope topo-linha">
-        <a class="marca" href={rota(lang, '/')} aria-label={nomeSite}>
-          <img src="/logo.png" alt="" width="160" height="56" />
+        <a class="marca" href={rota(lang, '/')}>
+          <svg class="marca-globo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-opacity=".35" /><path d="M1.5 16h29" stroke="currentColor" stroke-opacity=".35" /><path d="M11 20 Q16 6 27 9" fill="none" stroke="var(--sol)" stroke-width="2.2" stroke-linecap="round" /><circle cx="11" cy="20" r="2.6" fill="var(--sol)" /></svg>
+          <span>{nomeSite}<small>Laboratório ECoS · UnB</small></span>
         </a>
         <nav aria-label="Menu principal" class="menu">
           {menu.map(([k, u]) => <a href={rota(lang, u)} aria-current={caminho.startsWith(u) ? 'page' : undefined}>{t(lang, k)}</a>)}
@@ -54,6 +70,7 @@ const destinos = [
             <ul>{IDIOMAS.map((l) => <li><a href={rota(l, caminho)} lang={l} hreflang={l}>{NOME_IDIOMA[l]}</a></li>)}</ul>
           </details>
           <button type="button" class="acess" data-fonte aria-label="Aumentar letra">A+</button>
+          <button type="button" class="acess calmo-botao" data-calmo aria-pressed="false" title="Desliga as animações">{t(lang, 'acess.calmo')}</button>
           <button type="button" class="acess" data-contraste aria-label="Alto contraste"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
         </div>
       </div>
@@ -79,14 +96,18 @@ const destinos = [
     <footer class="rodape">
       <div class="envelope rodape-grade">
         <div>
-          <img src="/logo.png" alt={nomeSite} width="180" height="63" />
+          <p class="rodape-marca">{nomeSite}<small>Laboratório ECoS · UnB</small></p>
           <p>{t(lang, 'site.lema')}</p>
+          <img class="logo-original" src="/logo.png" alt={nomeSite} width="160" height="56" loading="lazy" />
         </div>
         <nav aria-label="Rodapé">
           {menu.map(([k, u]) => <a href={rota(lang, u)}>{t(lang, k)}</a>)}
           <a href={rota(lang, '/contato')}>{t(lang, 'nav.contato')}</a>
         </nav>
-        <p class="apoio">{t(lang, 'rodape.financiadores')}<br />Laboratório ECoS · Universidade de Brasília</p>
+        <div>
+          <p class="apoio">{t(lang, 'rodape.financiadores')}<br />Laboratório ECoS · Universidade de Brasília</p>
+          <button type="button" class="acess rodape-calmo" data-calmo aria-pressed="false">{t(lang, 'acess.calmo')}</button>
+        </div>
       </div>
     </footer>
 
@@ -114,8 +135,13 @@ const destinos = [
         const raiz = document.documentElement;
         const ler = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
         const gravar = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch {} };
-        let escala = Number(ler('ec-fonte') || 1); raiz.style.setProperty('--escala-fonte', String(escala));
-        if (ler('ec-contraste') === 'alto') raiz.dataset.contraste = 'alto';
+        let escala = Number(ler('ec-fonte') || 1);
+        const botoesCalmo = document.querySelectorAll('[data-calmo]');
+        const marcarCalmo = () => botoesCalmo.forEach((b) => b.setAttribute('aria-pressed', String(raiz.classList.contains('calmo'))));
+        marcarCalmo();
+        botoesCalmo.forEach((b) => b.addEventListener('click', () => {
+          const calmo = raiz.classList.toggle('calmo'); gravar('ec-calmo', calmo ? '1' : ''); marcarCalmo();
+        }));
         document.querySelector('[data-fonte]')?.addEventListener('click', () => {
           escala = escala >= 1.3 ? 1 : +(escala + 0.15).toFixed(2); gravar('ec-fonte', String(escala)); raiz.style.setProperty('--escala-fonte', String(escala));
         });
@@ -135,40 +161,50 @@ const destinos = [
     </script>
 
     <style>
-      .topo { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--papel) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linha); }
+      .topo { position: sticky; top: 0; z-index: 50; background: linear-gradient(var(--noite) 55%, rgb(7 19 26 / .82)); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
       .topo-linha { display: flex; align-items: center; gap: 20px; min-height: 68px; }
-      .marca img { height: 44px; width: auto; }
-      .menu { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; font-size: .95rem; }
-      .menu a { text-decoration: none; color: var(--texto); padding: 4px 0; border-bottom: 2px solid transparent; }
-      .menu a[aria-current='page'], .menu a:hover { border-color: var(--seta-vermelha); color: var(--tinta); }
-      .ferramentas { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-      .buscar { display: inline-flex; gap: 8px; align-items: center; background: var(--tinta); color: #fff; border: 0; border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 700; cursor: pointer; }
-      .buscar kbd { background: rgb(255 255 255 / .2); border-radius: 4px; padding: 0 6px; font-size: .8rem; }
-      .acess, .idiomas summary { background: #fff; border: 1px solid var(--linha); border-radius: 999px; min-width: 40px; height: 40px; font: inherit; font-weight: 700; color: var(--tinta); cursor: pointer; display: grid; place-items: center; list-style: none; }
+      .marca { display: flex; align-items: center; gap: 10px; color: var(--claro); text-decoration: none; font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.08rem; line-height: 1.1; white-space: nowrap; flex: none; }
+      .marca:hover { color: var(--claro); }
+      .marca small, .rodape-marca small { display: block; font: 400 .68rem var(--fonte-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+      .marca-globo { width: 32px; height: 32px; flex: none; color: var(--claro); }
+      .menu { display: flex; gap: 18px; font-size: .92rem; white-space: nowrap; }
+      .menu a { text-decoration: none; color: var(--suave); padding: 4px 0; border-bottom: 2px solid transparent; }
+      .menu a[aria-current='page'], .menu a:hover { border-color: var(--sol); color: var(--claro); }
+      .ferramentas { margin-left: auto; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+      .buscar { display: inline-flex; gap: 8px; align-items: center; background: var(--claro); color: var(--noite); border: 0; border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+      .buscar kbd { background: rgb(7 19 26 / .12); border-radius: 4px; padding: 0 6px; font: 500 .78rem var(--fonte-mono); }
+      .acess, .idiomas summary { background: transparent; border: 1px solid var(--linha); border-radius: 999px; min-width: 40px; height: 40px; padding: 0 10px; font: 500 .8rem var(--fonte-mono); color: var(--suave); cursor: pointer; display: grid; place-items: center; list-style: none; }
+      .acess:hover, .idiomas summary:hover, .acess[aria-pressed='true'] { color: var(--claro); border-color: var(--claro); }
       .idiomas { position: relative; }
-      .idiomas ul { position: absolute; right: 0; top: 46px; background: #fff; border-radius: 12px; box-shadow: var(--sombra); list-style: none; margin: 0; padding: 8px; min-width: 140px; }
-      .idiomas a { display: block; padding: 6px 10px; text-decoration: none; border-radius: 8px; }
-      .idiomas a:hover { background: var(--globo-claro); }
-      .busca { border: 0; border-radius: 22px; padding: 0; width: min(640px, calc(100% - 32px)); box-shadow: 0 30px 80px -20px rgb(18 40 90 / .5); }
-      .busca::backdrop { background: rgb(18 40 90 / .45); backdrop-filter: blur(3px); }
-      .busca input { width: 100%; border: 0; border-bottom: 1px solid var(--linha); padding: 20px 22px; font: inherit; font-size: 1.2rem; outline: none; }
+      .idiomas ul { position: absolute; right: 0; top: 46px; background: var(--painel-solido); border: 1px solid var(--linha); border-radius: 12px; box-shadow: var(--sombra); list-style: none; margin: 0; padding: 8px; min-width: 140px; }
+      .idiomas a { display: block; padding: 6px 10px; text-decoration: none; border-radius: 8px; color: var(--claro); }
+      .idiomas a:hover { background: var(--realce); }
+      .busca { border: 1px solid var(--linha); border-radius: 22px; padding: 0; width: min(640px, calc(100% - 32px)); background: var(--painel-solido); color: var(--claro); box-shadow: 0 30px 80px -20px rgb(0 0 0 / .8); }
+      .busca::backdrop { background: rgb(3 9 13 / .7); backdrop-filter: blur(3px); }
+      .busca input { width: 100%; border: 0; border-bottom: 1px solid var(--linha); padding: 20px 22px; font: inherit; font-size: 1.2rem; outline: none; background: transparent; color: var(--claro); }
+      .busca input::placeholder { color: var(--suave); }
       .resultados { list-style: none; margin: 0; padding: 8px; max-height: 60vh; overflow: auto; }
-      .resultados a { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; text-decoration: none; color: var(--texto); font-weight: 700; }
-      .resultados a:hover, .resultados a:focus { background: var(--globo-claro); }
-      .resultados small { margin-left: auto; color: var(--texto-suave); font-weight: 400; }
+      .resultados a { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; text-decoration: none; color: var(--claro); font-weight: 500; }
+      .resultados a:hover, .resultados a:focus { background: var(--realce); color: var(--claro); }
+      .resultados small { margin-left: auto; color: var(--suave); font: 400 .72rem var(--fonte-mono); letter-spacing: .08em; text-transform: uppercase; }
       .resultados .ponto { width: 12px; height: 12px; border-radius: 50%; background: var(--cor); }
-      .busca .vazio { padding: 0 22px 18px; color: var(--texto-suave); }
-      .rodape { background: var(--tinta-forte); color: #dfe7f7; padding-block: 56px; margin-top: 64px; }
-      .rodape img { filter: brightness(0) invert(1); height: 48px; width: auto; }
-      .rodape a { color: #fff; display: block; padding: 3px 0; }
+      .busca .vazio { padding: 0 22px 18px; color: var(--suave); }
+      .rodape { background: var(--noite-2); color: var(--suave); border-top: 1px solid var(--linha); padding-block: 56px; margin-top: 64px; }
+      .rodape-marca { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.3rem; color: var(--claro); margin: 0 0 8px; }
+      .logo-original { filter: brightness(0) invert(1); opacity: .55; height: 40px; width: auto; margin-top: 18px; }
+      .rodape a { color: var(--claro); display: block; padding: 3px 0; text-decoration: none; }
+      .rodape a:hover { color: var(--sol); }
       .rodape-grade { display: grid; gap: 32px; grid-template-columns: 1.4fr 1fr 1.2fr; }
-      .apoio { font-size: .9rem; opacity: .85; }
+      .apoio { font-size: .9rem; }
+      .rodape-calmo { display: inline-grid; margin-top: 8px; }
+      @media (max-width: 1360px) { .calmo-botao { display: none; } } /* continua no rodapé */
+      @media (max-width: 1180px) { .menu { display: none; } }
       @media (max-width: 960px) {
         .menu { display: none; } /* no celular, o botão "Para onde vamos?" é o menu */
         .buscar kbd { display: none; }
         .rodape-grade { grid-template-columns: 1fr; }
       }
-      @media (max-width: 560px) { .buscar-texto { display: none; } .buscar { width: 44px; height: 44px; padding: 0; justify-content: center; } .acess { display: none; } }
+      @media (max-width: 560px) { .marca small { display: none; } .buscar-texto { display: none; } .buscar { width: 44px; height: 44px; padding: 0; justify-content: center; } .ferramentas .acess { display: none; } }
     </style>
   </body>
 </html>

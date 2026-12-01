@@ -33,11 +33,11 @@ const secoes = [
 ].filter(([, , ok]) => ok) as [string, string, boolean][];
 ---
 <Base lang={lang} titulo={pais.nome[lang]} descricao={dados?.resumo} caminho={`/paises/${slug}`}>
-  <article style={`--cor:${pais.cor}`}>
+  <article style={`--cor:${pais.cor}; --fundo:${pais.fundo}`}>
     <header class="capa">
       <div class="envelope capa-grade">
         <div>
-        <a class="voltar" href={rota(lang, '/paises')}>← {t(lang, 'nav.paises')}</a>
+        <a class="voltar rotulo" href={rota(lang, '/paises')}>← {t(lang, 'nav.paises')}</a>
         <h1 transition:name={`pais-${slug}`}>{pais.nome[lang]}</h1>
         {dados?.resumo && <p class="resumo">{dados.resumo}</p>}
         {item && !item.traduzido && <p class="aviso">{t(lang, 'traducao.aviso')}</p>}
@@ -106,38 +106,44 @@ const secoes = [
 </Base>
 
 <style>
-  .capa { background: linear-gradient(160deg, color-mix(in srgb, var(--cor) 22%, var(--papel)), var(--papel) 70%); padding-block: 32px 24px; position: relative; overflow: hidden; }
-    .capa-grade { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+  /* Cada país pinta a noite com a cor da sua bandeira */
+  .capa { background: radial-gradient(90% 90% at 75% 40%, color-mix(in srgb, var(--fundo) 45%, transparent), transparent 75%); padding-block: 32px 24px; position: relative; overflow: hidden; border-bottom: 1px solid var(--linha); }
+  .capa-grade { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
   .mini-mapa { max-width: 560px; justify-self: end; width: 100%; position: relative; }
   @media (max-width: 900px) { .capa-grade { grid-template-columns: 1fr; } .mini-mapa { order: -1; } }
-  .voltar { font-weight: 700; text-decoration: none; }
-  .capa h1 { font-size: clamp(3rem, 11vw, 7.5rem); color: var(--tinta-forte); margin-top: 24px; }
+  .voltar { text-decoration: none; }
+  .voltar:hover { color: var(--claro); }
+  .capa h1 { font-size: clamp(3rem, 11vw, 7.5rem); color: var(--claro); margin-top: 24px; }
   .resumo { font-size: 1.25rem; max-width: 46ch; }
-  .aviso { background: #fff7e0; border-left: 4px solid var(--seta-amarela); padding: 10px 14px; border-radius: 8px; max-width: 60ch; }
-  .carimbo { position: absolute; left: -40px; bottom: -36px; z-index: 2; background: color-mix(in srgb, var(--papel) 80%, transparent); width: 150px; height: 150px; border: 4px double var(--cor); border-radius: 50%; display: grid; place-content: center; text-align: center; color: var(--cor); transform: rotate(-14deg); opacity: .85; font-family: var(--fonte-titulo); font-weight: 800; text-transform: uppercase; }
-  .carimbo small { font-size: .6rem; letter-spacing: .12em; }
+  .carimbo { position: absolute; left: -40px; bottom: -36px; z-index: 2; background: rgb(7 19 26 / .75); backdrop-filter: blur(6px); width: 150px; height: 150px; border: 3px double var(--cor); border-radius: 50%; display: grid; place-content: center; text-align: center; color: var(--cor); transform: rotate(-14deg); font-family: var(--fonte-titulo); font-weight: 800; text-transform: uppercase; line-height: 1.05; padding: 10px; }
+  .carimbo small { font: 500 .55rem var(--fonte-mono); letter-spacing: .12em; margin-top: 4px; }
   @media (prefers-reduced-motion: no-preference) { .carimbo { animation: carimbar .6s cubic-bezier(.3,1.6,.5,1) both .2s; } }
   @keyframes carimbar { from { transform: rotate(-30deg) scale(2.2); opacity: 0; } }
   .sumario { position: sticky; top: 76px; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
-  .sumario a { background: #fff; border-radius: 999px; padding: 6px 14px; text-decoration: none; font-weight: 700; font-size: .9rem; box-shadow: var(--sombra); }
+  .sumario a { background: var(--painel); backdrop-filter: blur(8px); border: 1px solid var(--linha); border-radius: 999px; padding: 6px 14px; text-decoration: none; color: var(--claro); font-weight: 500; font-size: .9rem; }
+  .sumario a:hover { border-color: var(--cor); }
   .corpo { display: grid; gap: 8px; }
-  .bloco { padding-block: 40px; border-bottom: 1px dashed var(--linha); scroll-margin-top: 90px; }
+  .bloco { padding-block: 40px; border-bottom: 1px solid var(--linha); scroll-margin-top: 90px; }
   .grande { font-size: 1.2rem; max-width: 65ch; }
-  .destaque { font-size: 1.2rem; }
-  .destaque strong { font-family: var(--fonte-titulo); font-size: 2.4rem; color: var(--cor); }
+  .destaque { font-size: 1.1rem; color: var(--suave); }
+  .destaque strong { font-family: var(--fonte-titulo); font-size: clamp(2.6rem, 6vw, 4rem); font-weight: 800; color: var(--cor); font-variant-numeric: tabular-nums; }
   .barras { list-style: none; padding: 0; display: grid; gap: 10px; max-width: 720px; }
   .barras li { display: grid; grid-template-columns: 200px 1fr 48px; align-items: center; gap: 12px; }
-  .barra { height: 14px; border-radius: 99px; background: linear-gradient(90deg, var(--cor) var(--p), var(--papel-2) var(--p)); }
+  .barras b { font: 500 1rem var(--fonte-mono); text-align: right; }
+  .barra { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--cor) var(--p), var(--linha) var(--p)); }
   .fotos { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
-  .fotos figure { flex: 0 0 min(80%, 420px); margin: 0; scroll-snap-align: start; background: #fff; padding: 10px 10px 14px; box-shadow: var(--sombra); transform: rotate(var(--r, -1deg)); }
-  .fotos figure:nth-child(even) { --r: 1.2deg; }
-  .fotos figcaption { font-size: .95rem; margin-top: 8px; }
+  .fotos figure { flex: 0 0 min(80%, 420px); margin: 0; scroll-snap-align: start; background: var(--painel-solido); border: 1px solid var(--linha); border-radius: 12px; padding: 8px 8px 12px; }
+  .fotos img { border-radius: 8px; }
+  .fotos figcaption { font-size: .9rem; margin-top: 8px; color: var(--suave); }
   .texto { max-width: 68ch; font-size: 1.1rem; }
-  .fala { font-family: var(--fonte-titulo); font-size: clamp(1.4rem, 3vw, 2rem); color: var(--tinta); border-left: 6px solid var(--cor); margin: 24px 0; padding: 4px 0 4px 24px; max-width: 40ch; }
+  .fala { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.15; letter-spacing: -.01em; color: var(--claro); margin: 28px 0; padding: 0; max-width: 32ch; }
+  .fala::first-letter { color: var(--cor); }
   .parceira { display: flex; gap: 18px; align-items: center; }
+  .parceira img { background: #fff; border-radius: 8px; padding: 6px; }
   .viagem { display: flex; justify-content: space-between; gap: 16px; padding-block: 40px 0; }
-  .viagem a { flex: 1; text-decoration: none; font-family: var(--fonte-titulo); font-size: clamp(1.3rem, 3vw, 2rem); padding: 20px 24px; border-radius: var(--raio); background: color-mix(in srgb, var(--cor) 16%, #fff); }
-  .viagem small { display: block; font-family: var(--fonte-texto); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--texto-suave); }
+  .viagem a { flex: 1; text-decoration: none; color: var(--claro); font-family: var(--fonte-titulo); font-weight: 600; font-size: clamp(1.3rem, 3vw, 2rem); padding: 20px 24px; border-radius: var(--raio); background: var(--painel); border: 1px solid var(--linha); transition: border-color .2s, transform .2s; }
+  .viagem a:hover { border-color: var(--cor); transform: translateY(-2px); }
+  .viagem small { display: block; font: 500 .72rem var(--fonte-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--cor); margin-bottom: 4px; }
   .viagem .prox { text-align: right; }
   @media (max-width: 640px) { .carimbo { width: 96px; height: 96px; left: auto; right: 8px; bottom: -28px; font-size: .7rem; } .barras li { grid-template-columns: 1fr 40px; } .barras .barra { grid-column: 1 / -1; grid-row: 2; } }
 </style>
