@@ -1,68 +1,91 @@
-/* Identidade: base na logo do Estudos Comparados (azul-marinho, azul do globo, setas coloridas).
-   Conceito: "diário de bordo atlântico" — papel claro, tinta azul, rotas coloridas. */
+/* Identidade "noite sobre o globo" (dez/2026).
+   Fundo escuro de propósito, como olhar a rede de longe à noite: a Terra em pontos,
+   rotas douradas saindo de Brasília e cada país com a cor da sua bandeira.
+   Fontes: Bricolage Grotesque (títulos), Inter (texto) e IBM Plex Mono (rótulos e números). */
 :root {
-  --tinta: #1c3c84;        /* azul-marinho do nome */
-  --tinta-forte: #12285a;
-  --globo: #acdcea;        /* azul-claro do globo */
-  --globo-claro: #e3f3f8;
-  --papel: #fbf8f1;        /* fundo quente, cara de caderno */
-  --papel-2: #f3eee2;
-  --texto: #1d2433;
-  --texto-suave: #4c5567;
-  --linha: #ddd5c3;
-  /* setas da logo */
-  --seta-vermelha: #e3263a; --seta-terracota: #b84a3c; --seta-roxa: #352f5a; --seta-petroleo: #1f6489;
-  --seta-verde-agua: #388a84; --seta-verde: #117148; --seta-oliva: #b3bd62; --seta-amarela: #e0df7a; --seta-pessego: #f2a47e;
+  --noite: #07131a;        /* fundo */
+  --noite-2: #0c1f28;      /* faixas e rodapé */
+  --painel: rgb(10 28 36 / .78);   /* cartões de vidro */
+  --painel-solido: #0f2530;
+  --realce: rgb(234 242 240 / .07); /* passar o mouse */
+  --claro: #eaf2f0;        /* texto principal */
+  --suave: #8fa7aa;        /* texto de apoio */
+  --linha: rgb(234 242 240 / .14);
+  --acento: #3cc4a2;       /* verde-água: links e países da rede */
+  --sol: #f2b544;          /* dourado: rotas, números, foco */
+  --terra: #1c3640;
+  /* paleta de categorias (gráficos e passos) */
+  --c1: #3cc4a2; --c2: #5ab4e6; --c3: #f2b544; --c4: #b08cf0; --c5: #f07a72; --c6: #7e9295;
 
-  --fonte-titulo: 'Fraunces', Georgia, serif;
-  --fonte-texto: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --fonte-titulo: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --fonte-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
   --raio: 18px;
-  --sombra: 0 10px 30px -12px rgb(28 60 132 / 0.25);
+  --sombra: 0 18px 40px -18px rgb(0 0 0 / .7);
   --largura: 1180px;
   --escala-fonte: 1;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { font-size: calc(100% * var(--escala-fonte)); scroll-behavior: smooth; }
+html { font-size: calc(100% * var(--escala-fonte)); scroll-behavior: smooth; background: var(--noite); }
 body {
-  margin: 0; background: var(--papel); color: var(--texto);
+  margin: 0; background: var(--noite); color: var(--claro);
   font-family: var(--fonte-texto); font-size: 1.0625rem; line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--tinta); line-height: 1.1; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
-h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); letter-spacing: -0.02em; margin: 0 0 0.4em; }
-h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin: 0 0 0.5em; }
-a { color: var(--tinta); text-underline-offset: 0.18em; }
-a:hover { color: var(--seta-vermelha); }
+/* céu: poucas estrelas fixas, só CSS (nada para baixar) */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #c8d7da 50%, transparent 51%), radial-gradient(1px 1px at 78% 9%, #c8d7da 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 42% 72%, #c8d7da 50%, transparent 51%), radial-gradient(1px 1px at 88% 64%, #c8d7da 50%, transparent 51%),
+    radial-gradient(1px 1px at 23% 88%, #c8d7da 50%, transparent 51%), radial-gradient(1.2px 1.2px at 61% 33%, #c8d7da 50%, transparent 51%),
+    radial-gradient(1px 1px at 5% 52%, #c8d7da 50%, transparent 51%), radial-gradient(1px 1px at 95% 92%, #c8d7da 50%, transparent 51%),
+    radial-gradient(120% 90% at 70% 0%, #0f2a35 0%, transparent 60%);
+}
+h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--claro); line-height: 1.04; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); font-weight: 800; letter-spacing: -.03em; margin: 0 0 0.4em; }
+h2 { font-size: clamp(1.7rem, 3.8vw, 2.6rem); font-weight: 800; margin: 0 0 0.5em; }
+h3 { font-weight: 600; }
+a { color: var(--acento); text-underline-offset: 0.18em; }
+a:hover { color: var(--sol); }
 img { max-width: 100%; height: auto; display: block; }
-:focus-visible { outline: 3px solid var(--seta-vermelha); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--sol); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--sol); color: var(--noite); }
 
 .envelope { width: min(100% - 32px, var(--largura)); margin-inline: auto; }
-.pular { position: absolute; left: -999px; top: 8px; background: var(--tinta); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100; }
+.pular { position: absolute; left: -999px; top: 8px; background: var(--sol); color: var(--noite); padding: 8px 14px; border-radius: 8px; z-index: 100; font-weight: 600; }
 .pular:focus { left: 16px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .pilula {
   display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
-  background: #fff; border: 1px solid var(--linha); color: var(--tinta); text-decoration: none; font-weight: 700;
-  transition: transform .2s, box-shadow .2s, background .2s;
+  background: transparent; border: 1px solid var(--linha); color: var(--claro); text-decoration: none; font-weight: 500;
+  transition: transform .2s, border-color .2s, background .2s;
 }
-.pilula:hover { transform: translateY(-2px); box-shadow: var(--sombra); color: var(--tinta); }
-.pilula .ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--cor, var(--tinta)); }
+.pilula:hover { transform: translateY(-2px); border-color: var(--claro); color: var(--claro); }
+.pilula .ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--cor, var(--acento)); }
+/* botão principal: tinta clara sobre a noite */
+.botao { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; border: 0; background: var(--claro); color: var(--noite); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: transform .2s; }
+.botao:hover { transform: translateY(-2px); color: var(--noite); }
 
-.cartao { background: #fff; border-radius: var(--raio); box-shadow: var(--sombra); padding: 24px; }
+.cartao { background: var(--painel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 24px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .secao { padding-block: clamp(48px, 8vw, 96px); }
-.rotulo { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--texto-suave); }
+.rotulo { font-family: var(--fonte-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--suave); }
+.mono { font-family: var(--fonte-mono); font-variant-numeric: tabular-nums; }
+.aviso { background: rgb(242 181 68 / .1); border-left: 3px solid var(--sol); color: var(--claro); padding: 10px 14px; border-radius: 8px; max-width: 60ch; }
 
 /* Alto contraste (botão de acessibilidade) */
-:root[data-contraste='alto'] { --papel: #ffffff; --papel-2: #ffffff; --texto: #000; --texto-suave: #000; --tinta: #001a66; --linha: #000; }
+:root[data-contraste='alto'] { --noite: #000; --noite-2: #000; --painel: #000; --painel-solido: #000; --claro: #fff; --suave: #fff; --linha: #fff; --acento: #7ff5d6; --sol: #ffd36b; }
 
 /* Revelar ao rolar: só anima se o visitante não pediu menos movimento */
 @media (prefers-reduced-motion: no-preference) {
-  .revelar { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
-  .revelar.visivel { opacity: 1; transform: none; }
+  :root:not(.calmo) .revelar { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  :root:not(.calmo) .revelar.visivel { opacity: 1; transform: none; }
 }
+/* "Menos movimento": pedido pelo sistema ou pelo botão do topo */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
+:root.calmo, :root.calmo *, :root.calmo *::before, :root.calmo *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }

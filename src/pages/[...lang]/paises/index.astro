@@ -38,8 +38,12 @@ const regioes = [['america-latina', 'América Latina'], ['africa', 'África'], [
 <style>
   .regiao { margin-top: 48px; }
   .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-  .cartao-pais { display: block; text-decoration: none; color: inherit; background: #fff; border-radius: var(--raio); padding: 22px; box-shadow: var(--sombra); border-left: 8px solid var(--cor); transition: transform .2s; }
+  .cartao-pais { display: block; text-decoration: none; color: inherit; background: var(--painel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 22px; transition: transform .2s, border-color .2s; position: relative; }
+  .cartao-pais::before { content: ''; position: absolute; left: 22px; top: 0; width: 36px; height: 3px; border-radius: 0 0 3px 3px; background: var(--cor); }
+  .cartao-pais:hover { border-color: var(--cor); color: inherit; }
   .cartao-pais:hover { transform: translateY(-4px) rotate(-.4deg); }
   .cartao-pais h3 { margin: 0 0 6px; font-size: 1.5rem; }
-  .mini { font-size: .9rem; color: var(--texto-suave); margin: 0; }
+  .cartao-pais p { color: var(--suave); }
+  .mini { font: 500 .78rem var(--fonte-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cor) !important; margin: 0; }
+  .regiao h2 { font: 500 .8rem var(--fonte-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
 </style>

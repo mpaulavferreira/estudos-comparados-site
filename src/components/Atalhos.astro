@@ -11,6 +11,7 @@ const ordem = [...PAISES].sort((a, b) => a.nome[lang].localeCompare(b.nome[lang]
 </ul>
 <style>
   .atalhos { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  [aria-current='page'] { background: var(--cor); color: #fff; border-color: var(--cor); }
+  [aria-current='page'] { background: var(--cor); color: var(--noite); border-color: var(--cor); font-weight: 600; }
+  [aria-current='page'] .ponto { background: var(--noite); }
   @media (max-width: 640px) { .atalhos { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 8px; scroll-snap-type: x mandatory; } .atalhos li { scroll-snap-align: start; flex: none; } }
 </style>
